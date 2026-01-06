@@ -1,18 +1,23 @@
 package com.revcart.auth.service;
 
+import java.util.Map;
+import java.util.UUID;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.util.LinkedMultiValueMap;
+import org.springframework.util.MultiValueMap;
+import org.springframework.web.client.RestTemplate;
+
 import com.revcart.auth.entity.User;
 import com.revcart.auth.repository.UserRepository;
 import com.revcart.auth.security.JwtUtils;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.*;
-import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
-import org.springframework.util.LinkedMultiValueMap;
-import org.springframework.util.MultiValueMap;
-
-import java.util.Map;
-import java.util.UUID;
 
 @Service
 public class OAuth2Service {
@@ -26,8 +31,9 @@ public class OAuth2Service {
     @Autowired
     private JwtUtils jwtUtils;
     
-    private final String CLIENT_ID = System.getenv().getOrDefault("GOOGLE_CLIENT_ID", "366076975270-7i7en3g2l2lbab029qiaolb6mk5q768a.apps.googleusercontent.com");
-    private final String CLIENT_SECRET = System.getenv().getOrDefault("GOOGLE_CLIENT_SECRET", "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");
+    // Change these lines:
+    private final String CLIENT_ID = System.getenv("GOOGLE_CLIENT_ID");
+    private final String CLIENT_SECRET = System.getenv("GOOGLE_CLIENT_SECRET");
     private final String REDIRECT_URI = "http://localhost:8081/login/oauth2/code/google";
     
     public String processGoogleLogin(String code) {
