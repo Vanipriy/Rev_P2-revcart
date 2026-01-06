@@ -1,10 +1,11 @@
 package com.revcart.auth.controller;
 
-import java.util.Map;
 import java.io.IOException;
+import java.util.Map;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
+
 import jakarta.servlet.http.HttpServletResponse;
 
 @RestController
@@ -32,7 +33,7 @@ public class HomeController {
     @GetMapping("/oauth2/authorization/google")
     public void redirectToGoogle(HttpServletResponse response) throws IOException {
         String googleAuthUrl = "https://accounts.google.com/o/oauth2/v2/auth" +
-            "?client_id=366076975270-7i7en3g2l2lbab029qiaolb6mk5q768a.apps.googleusercontent.com" +
+             "?client_id=" + System.getenv("GOOGLE_CLIENT_ID") + 
             "&redirect_uri=http://localhost:8081/login/oauth2/code/google" +
             "&response_type=code" +
             "&scope=profile email" +
