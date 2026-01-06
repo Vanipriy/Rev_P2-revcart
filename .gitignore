@@ -1,0 +1,38 @@
+# Environment variables
+.env
+.env.local
+.env.production
+
+# Database
+*.sql
+backup.sql
+products_backup.sql
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Build outputs
+target/
+dist/
+build/
+
+# Node modules
+node_modules/
+npm-debug.log*
+
+# Angular cache
+.angular/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
