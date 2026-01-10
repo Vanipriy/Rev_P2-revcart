@@ -1,0 +1,76 @@
+# docker-compose.yml
+version: '3.8'
+services:
+  mysql:
+    image: mysql:8.0-oracle
+    environment:
+      MYSQL_ROOT_PASSWORD: password123
+      MYSQL_DATABASE: revcart
+    ports: ["3306:3306"]
+    command: --innodb-buffer-pool-size=64M
+    
+  api-gateway:
+    build: ./microservices/api-gateway
+    ports: ["8080:8080"]
+    depends_on: [mysql]
+    mem_limit: 128m
+    
+  auth-service:
+    build: ./microservices/auth-service
+    ports: ["8081:8081"]
+    depends_on: [mysql]
+    mem_limit: 128m
+    
+  user-service:
+    build: ./microservices/user-service
+    ports: ["8082:8082"]
+    depends_on: [mysql]
+    mem_limit: 96m
+    
+  product-service:
+    build: ./microservices/product-service
+    ports: ["8083:8083"]
+    depends_on: [mysql]
+    mem_limit: 96m
+    
+  cart-service:
+    build: ./microservices/cart-service
+    ports: ["8084:8084"]
+    depends_on: [mysql]
+    mem_limit: 96m
+    
+  order-service:
+    build: ./microservices/order-service
+    ports: ["8085:8085"]
+    depends_on: [mysql]
+    mem_limit: 96m
+    
+  payment-service:
+    build: ./microservices/payment-service
+    ports: ["8086:8086"]
+    depends_on: [mysql]
+    mem_limit: 96m
+    
+  notification-service:
+    build: ./microservices/notification-service
+    ports: ["8087:8087"]
+    depends_on: [mysql]
+    mem_limit: 96m
+    
+  delivery-service:
+    build: ./microservices/delivery-service
+    ports: ["8088:8088"]
+    depends_on: [mysql]
+    mem_limit: 96m
+    
+  analytics-service:
+    build: ./microservices/analytics-service
+    ports: ["8089:8089"]
+    depends_on: [mysql]
+    mem_limit: 96m
+    
+  admin-service:
+    build: ./microservices/admin-service
+    ports: ["8090:8090"]
+    depends_on: [mysql]
+    mem_limit: 96m
